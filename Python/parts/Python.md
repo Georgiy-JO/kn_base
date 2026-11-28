@@ -154,14 +154,14 @@ print(type(a))      # <class 'str'>
 |-------------------|-------------------------------------------|-----------------------------------|
 | **Numeric**       | `int`, `float`, `complex`                 | -                                 |
 | **Boolean**       | `bool`                                    | -                                 |
-| **Sequences**     | `str`, `tuple`, `bytes`                   | `list`, `bytearray`               |
+| **Sequences**     | `str`, `tuple`(кортеж), `bytes`           | `list`, `bytearray`               |
 | **Sets**          | `frozenset`                               | `set`                             |
 | **Mappings**      | -                                         | `dict` (not keys)                 |
 | **Others**        | `NoneType` (`None`)                       | User-defined class instances      |   
 * Immutable: Once created, the object's value cannot be modified. Operations that appear to "change" them actually create a new object (e.g., `s = s + "world"` creates a new string).
 * Mutable: The object's content can be changed in place without creating a new object (e.g., `lst.append(42)` modifies the list directly).
 * Most custom classes are mutable by default (you can add/change attributes).
-* Tuples are immutable, but if they contain mutable objects (e.g., lists), those inner objects can still be modified.
+* Tuples (кортежи) are immutable, but if they contain mutable objects (e.g., lists), those inner objects can still be modified.
 * *frozenset* is the immutable version of set.
 
 #### Type casting
@@ -1139,6 +1139,26 @@ for i, d in enumerate(digs):
         print("Not even placed element")
 #
 ```
+
+
+## Note
+list - []
+dict, set - {}   -   словарь, сет
+tuple - ()
+
+set, map - hash table
+
+list can have difference types in it
+
+map is good for sending data with JSON 
+client = {
+    "names":["Jack","Jim","John"],
+    "id":5,
+    "status":"Active"
+}
+
+
+set keeps elements in random order
 
 
 
