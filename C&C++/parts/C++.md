@@ -788,6 +788,8 @@ int& &ref_ptr_a=ptr_a;  //error
 ```
 
 ### Pointers
+![Pointers meme](/misc/pointers.png "the pointers meme")  
+
 Pointers are variables that hold the memory address of another variable.
 - The `&`- *address-of operator* is used to get the memory address of a variable, it can be used to pass variables to functions by reference.
 - The `*` operator is used to get the value of the variable at the memory address or the value of a variable that a pointer is pointing.
