@@ -1160,8 +1160,12 @@ client = {
 
 set keeps elements in random order
 
+lists and others can be accumulated (+)
 
 
 
+print(*list )  - unpacking operator in print
+or can use join
 
+.split() - remove whitespaces
 
