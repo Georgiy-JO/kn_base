@@ -17,11 +17,15 @@ When you are looking for a substring position you move the substring along the m
     PATTERN:  A B C D             => PATTERN:          A B C D
                     ↑                                        ↑
     ```
-  - If there is the instance of the symbol in the substring move the comparison point for the `substring.Length - symbol.Last_position`.
+  - If there is the instance of the symbol in the substring move the comparison point for the `substring.MissMatchIndex - symbol.Last_position`.
     ```
     TEXT:     A B C A B D     => TEXT:     A B C A B D
     PATTERN:  A B C D         => PATTERN:        A B C D
                     ↑                                  ↑
+
+    TEXT:     A B C A B D         => TEXT:     A B C A B D
+    PATTERN:  A B A B C D         => PATTERN:    A B A B C D            // 4 - 1
+                      ↑                                    ↑                
     ```
 - **Good Suffix Rule**: If a part of string an substring symbols already matched and then we got mismatch, the matching part is a *good suffix*.
   - If there is another occurrence of the good suffix int the substring: Shift the pattern so that the rightmost occurrence of the good suffix (that is not preceded by the same character that caused the mismatch) lines up with the current good suffix in the text.
