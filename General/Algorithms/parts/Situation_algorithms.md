@@ -3,11 +3,15 @@ But they might me useful in other situations too.
 
 ## Contents
 - [Contents](#contents)
-- [Boyer–Moore algorithm](#boyermoore-algorithm)
+- [Boyer–Moore and Boyer–Moore–Horspool algorithms](#boyermoore-and-boyermoorehorspool-algorithms)
+  - [Boyer–Moore–Horspool algorithm](#boyermoorehorspool-algorithm)
+  - [Boyer–Moore algorithm](#boyermoore-algorithm)
+
 
 ## Boyer–Moore and Boyer–Moore–Horspool algorithms
 Main goal: search of a substring in string.
 Profit: allows to skip several symbols (not checking each one).
+Code example: [C# realization](/General/Algorithms/materials/SubStringSearch.cs)
 ### Boyer–Moore–Horspool algorithm
 Boyer–Moore–Horspool is usually faster in practice for normal text searches, even though it has a slower worst-case time complexity.
 #### Algorithm
