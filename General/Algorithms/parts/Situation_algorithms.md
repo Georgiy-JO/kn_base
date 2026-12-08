@@ -11,11 +11,15 @@ Profit: allows to skip several symbols (not checking each one).
 ### Main idea
 When you are looking for a substring position you move the substring along the main string comparing characters from the end of substring. 2 rules are used to determine how far can our comparing move (how many characters can be skipped):
 - **Bad Character Rule**: If the symbol of the substring and the symbol of the string differ.
-  - If there is no instance of the symbol in  substring move the comparison point for the full length of substring.
+  - If there is no instance of the symbol in  substring move the substring along the string for the `substring.MissMatchIndex + 1`.
     ```
     TEXT:     A B C X A B C D     => TEXT:     A B C X A B C D
     PATTERN:  A B C D             => PATTERN:          A B C D
                     ↑                                        ↑
+
+    TEXT:     A B C X A B C D     => TEXT:     A B C X A B C D
+    PATTERN:  A B M X             => PATTERN:        A B M X
+                  ↑                                        ↑
     ```
   - If there is the instance of the symbol in the substring move the comparison point for the `substring.MissMatchIndex - symbol.Last_position`.
     ```
@@ -24,7 +28,7 @@ When you are looking for a substring position you move the substring along the m
                     ↑                                  ↑
 
     TEXT:     A B C A B D         => TEXT:     A B C A B D
-    PATTERN:  A B A B C D         => PATTERN:    A B A B C D            // 4 - 1
+    PATTERN:  A B A B C D         => PATTERN:    A B A B C D            // 4 - 3 = 1
                       ↑                                    ↑                
     ```
 - **Good Suffix Rule**: If a part of string an substring symbols already matched and then we got mismatch, the matching part is a *good suffix*.
