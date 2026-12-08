@@ -5,10 +5,59 @@ But they might me useful in other situations too.
 - [Contents](#contents)
 - [Boyer–Moore algorithm](#boyermoore-algorithm)
 
-## Boyer–Moore algorithm
+## Boyer–Moore and Boyer–Moore–Horspool algorithms
 Main goal: search of a substring in string.
 Profit: allows to skip several symbols (not checking each one).
-### Main idea
+### Boyer–Moore–Horspool algorithm
+Boyer–Moore–Horspool is usually faster in practice for normal text searches, even though it has a slower worst-case time complexity.
+#### Algorithm
+- **Step 1**: *Build the Shift Table (Preprocessing)*: Create a table storing the exact jump distance for every character in the pattern except the last character (0 to m - 2).
+  - Formula for pattern characters (0 to m - 2): `shift[char] = m - 1 - i` (if a character appears multiple times, the rightmost index before the end overwrites earlier ones).
+  - Default for all other characters (including the last character if it doesn't appear earlier): `shift[default] = m - 1 - i`.
+```
+Example for P = "indeed" (m = 6):
+- i (index 0) → 5 - 0 = 5
+- n (index 1) → 5 - 1 = 4
+- d (index 2) → 5 - 2 = 3 (index 5 is ignored!)
+- e (index 4, overwrites index 3) → 5 - 4 = 1
+- Any other character → 6
+```
+- **Step 2**: *Align and Compare Right-to-Left*:
+  1. Align the start of the pattern P at text index s = 0.
+  2. Compare P and T[s ... s + m - 1] from right to left (j = m - 1 down to 0).
+  3. If all characters match, record a match at index s.
+
+- **Step 3**: *Shift Using ONLY the Last Window Character*: Whether a mismatch happened at the end, in the middle, or you found a full match:
+  1. Look at the character in the text currently lined up under the very last character of the pattern: lastWindowChar = T[s + m - 1].
+  2. Advance s by shift[lastWindowChar].
+  3. Repeat until s + m > T.Length.
+#### Example
+```
+Index: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+Text:  a _ f r i e n d _ i n _ n e e d _ is _ a _ f r i e n d _ i n d e e d
+Pat:   i n d e e d
+                 ^ (Index 5 in Text is 'e'!)
+Pat:     i n d e e d
+                   ^ (Index 6 in Text is 'n')
+Pat:             i n d e e d
+                           ^ (In Text is 'n')
+Pat:                     i n d e e d
+                                   ^ (In Text is 'e')
+Pat:                       i n d e e d
+                               ^     ^ (miss-match at 'n', at the end 'd' in text is 'd')
+Pat:                             i n d e e d
+                                           ^ ('s')
+Pat:                                         i n d e e d
+                                                       ^ ('i')
+Pat:                                                   i n d e e d
+                                                                 ^ ('i')
+Pat:                                                             i n d e e d 
+                                                                    (found)
+```
+
+### Boyer–Moore algorithm
+Boyer–Moore is faster on small alphabets with lots of repetition (like DNA sequences ACGT or binary data 010101), where Horspool degrades to O(n x m) worst-case time while Boyer–Moore stays linear O(n).
+#### Main idea
 When you are looking for a substring position you move the substring along the main string comparing characters from the end of substring. 2 rules are used to determine how far can our comparing move (how many characters can be skipped):
 - **Bad Character Rule**: If the symbol of the substring and the symbol of the string differ.
   - If there is no instance of the symbol in  substring move the substring along the string for the `substring.MissMatchIndex + 1`.
@@ -21,7 +70,7 @@ When you are looking for a substring position you move the substring along the m
     PATTERN:  A B M X             => PATTERN:        A B M X
                   ↑                                        ↑
     ```
-  - If there is the instance of the symbol in the substring move the comparison point for the `substring.MissMatchIndex - symbol.Last_position`.
+  - If there is the instance of the symbol in the substring move the comparison point for the `Max(substring.MissMatchIndex - symbol.Last_position)` (`Max` is needed for the case when the next last position of the symbol in the substring is greater than current miss-match).
     ```
     TEXT:     A B C A B D     => TEXT:     A B C A B D
     PATTERN:  A B C D         => PATTERN:        A B C D
@@ -55,9 +104,9 @@ When you are looking for a substring position you move the substring along the m
                       ↑ __===                                                      ↑                 
     ```
 
-### Life hacks
+#### Life hacks
 - A table of movement can be created for all the unique substring characters and all suffixes so they won't be calculated every time.
-### Steps
+#### Steps
 1. Take the text and pattern.
 2. Align the pattern relative to the beginning of the text.
 3. We start the comparison from the last character of the pattern.
